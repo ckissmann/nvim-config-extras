@@ -112,6 +112,16 @@ local plugin_specs = {
       vim.keymap.set("n", "<leader>fb", "<cmd>FzfLua buffers<cr>", { desc = "Fuzzy search opened buffers" })
     end,
   },
+    {
+    dir = vim.fn.stdpath("config") .. "/local/quickopen.nvim",
+    name = "quickopen.nvim",
+    keys = {
+      { "<C-p>", function() require("quickopen").open() end, desc = "Quick Open" },
+      { "<D-p>", function() require("quickopen").open() end, desc = "Quick Open" },
+    },
+    cmd = "QuickOpen",
+    opts = { keymaps = {} }, -- Tasten kommen oben aus `keys`
+  },
   -- A list of colorscheme plugin you may want to try. Find what suits you.
   {
     "rebelot/kanagawa.nvim",
