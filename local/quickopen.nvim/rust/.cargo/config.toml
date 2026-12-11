@@ -1,0 +1,10 @@
+# macOS: Lua-Symbole kommen zur Laufzeit aus Neovim
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+
+[target.aarch64-apple-darwin]
+rustflags = ["-C", "link-arg=-undefined", "-C", "link-arg=dynamic_lookup"]
+
+# Abhängigkeiten passend zur rust-version wählen (ältere rustc-Versionen bauen auch)
+[resolver]
+incompatible-rust-versions = "fallback"

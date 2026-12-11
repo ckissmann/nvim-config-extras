@@ -112,15 +112,56 @@ local plugin_specs = {
       vim.keymap.set("n", "<leader>fb", "<cmd>FzfLua buffers<cr>", { desc = "Fuzzy search opened buffers" })
     end,
   },
-    {
+  {
     dir = vim.fn.stdpath("config") .. "/local/quickopen.nvim",
     name = "quickopen.nvim",
     keys = {
-      { "<C-p>", function() require("quickopen").open() end, desc = "Quick Open" },
-      { "<D-p>", function() require("quickopen").open() end, desc = "Quick Open" },
+      {
+        "<C-p>",
+        function()
+          require("quickopen").open()
+        end,
+        desc = "Quick Open",
+      },
+      {
+        "<D-p>",
+        function()
+          require("quickopen").open()
+        end,
+        desc = "Quick Open",
+      },
+      {
+        "<leader>/",
+        function()
+          require("quickopen").grep()
+        end,
+        desc = "In Dateien suchen",
+      },
+      {
+        "<leader>/",
+        function()
+          require("quickopen").grep_selection()
+        end,
+        mode = "x",
+        desc = "Markierung suchen",
+      },
+      {
+        "<D-F>",
+        function()
+          require("quickopen").grep()
+        end,
+        desc = "In Dateien suchen",
+      },
     },
-    cmd = "QuickOpen",
+    cmd = { "QuickOpen", "QuickGrep", "QuickOpenStatus" },
     opts = { keymaps = {} }, -- Tasten kommen oben aus `keys`
+  },
+  {
+    dir = vim.fn.stdpath("config") .. "/local/sidemenu.nvim",
+    name = "sidemenu.nvim",
+    config = function()
+      require("config.sidemenu")
+    end,
   },
   -- A list of colorscheme plugin you may want to try. Find what suits you.
   {
@@ -372,6 +413,7 @@ local plugin_specs = {
   -- The missing auto-completion for cmdline!
   {
     "gelguy/wilder.nvim",
+    -- enabled = false,
     build = ":UpdateRemotePlugins",
   },
 
@@ -515,6 +557,7 @@ local plugin_specs = {
       "folke/snacks.nvim", -- optional
     },
   },
+
   {
     "pmizio/typescript-tools.nvim",
     dependencies = { "nvim-lua/plenary.nvim", "neovim/nvim-lspconfig" },
